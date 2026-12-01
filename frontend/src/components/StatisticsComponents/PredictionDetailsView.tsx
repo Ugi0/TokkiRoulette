@@ -25,7 +25,9 @@ export default function PredictionDetailsView({ prediction, onClose }: Predictio
 
         loadPredictionDetails(prediction.prediction_id).then((details) => {
             if (cancelled) return;
-            if (!details || details.options.length < 2) {
+            // A prediction whose bets were lost (e.g. by a bug) still lists its options, just with no votes.
+            const hasBets = details?.options.some((option) => option.votes.length > 0);
+            if (!details || details.options.length < 2 || !hasBets) {
                 setState({ status: "partial" });
             } else {
                 setState({ status: "ready", details });
