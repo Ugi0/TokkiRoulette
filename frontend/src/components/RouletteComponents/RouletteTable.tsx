@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./RouletteTable.css";
 import { numberColorMap, numbers, zero } from "./RouletteNumber";
 import RouletteWheel from "./RouletteWheel";
@@ -8,14 +8,53 @@ type RouletteResult = {
   tags: string[];
 };
 
+const PREDICTION_POLL_MS = 15_000;
+
 type RouletteTableProps = {
   setNotification: React.Dispatch<React.SetStateAction<string | null>>;
+  /** Prediction whose results have been shown and dismissed. */
+  finishedPredictionId: string | null;
 };
 
-export default function RouletteTable({ setNotification }: RouletteTableProps) {
+export default function RouletteTable({ setNotification, finishedPredictionId }: RouletteTableProps) {
   const [result, setResult] = useState<RouletteResult | null>(null);
   const [spinning, setSpinning] = useState(false);
+  const [currentPrediction, setCurrentPrediction] = useState<{ id: string | null; final: boolean }>({ id: null, final: false });
   const wheelRef = useRef<{ spin: () => void }>(null);
+  const lastPredictionIdRef = useRef<string | null>(null);
+
+  // The page tends to stay open across many predictions, so keep checking which one is running.
+  useEffect(() => {
+    let cancelled = false;
+
+    const check = async () => {
+      try {
+        const res = await fetch("/api/prediction/current");
+        if (!res.ok) return;
+        const data: { id: string | null; final: boolean } = await res.json();
+        if (cancelled) return;
+
+        // A new prediction is a new round: drop the previous spin's result so the status
+        // text (e.g. the final-prediction reminder) isn't hidden behind "Landed on X".
+        if (data.id !== null && data.id !== lastPredictionIdRef.current) {
+          setResult(null);
+          lastPredictionIdRef.current = data.id;
+        }
+        setCurrentPrediction({ id: data.id, final: data.final });
+      } catch {
+        // Keep the last known state; the next poll will retry.
+      }
+    };
+
+    check();
+    const id = window.setInterval(check, PREDICTION_POLL_MS);
+    return () => {
+      cancelled = true;
+      window.clearInterval(id);
+    };
+  }, []);
+
+  const showFinalNotice = currentPrediction.final && currentPrediction.id !== finishedPredictionId;
 
   const handleSpin = () => {
     if (spinning) return;
@@ -26,7 +65,37 @@ export default function RouletteTable({ setNotification }: RouletteTableProps) {
 
   return (
     <section className="roulette-table">
-      <div className="wheel-stage">
+      <div className="roulette-controls">
+        <div className="roulette-controls__result" aria-live="polite">
+          {result ? (
+            <>
+              Landed on{" "}
+              <span className={`result-chip ${numberColorMap.get(result.number)}`}>
+                {result.number}
+              </span>
+            </>
+          ) : spinning ? (
+            "No more bets"
+          ) : showFinalNotice ? (
+            <span className="final-notice">
+              <span className="final-notice__label">Stock market close</span>
+              Minimum bet 1000 points
+            </span>
+          ) : (
+            "Place your bets"
+          )}
+        </div>
+        <button
+          type="button"
+          className="spin-button"
+          onClick={handleSpin}
+          disabled={spinning}
+        >
+          {spinning ? "Spinning…" : "Spin"}
+        </button>
+      </div>
+
+      <div className="roulette-board">
         <RouletteWheel
           onFinish={(res) => {
             setResult(res);
@@ -35,32 +104,6 @@ export default function RouletteTable({ setNotification }: RouletteTableProps) {
           setNotification={setNotification}
           ref={wheelRef}
         />
-
-        <div className="wheel-stage__footer">
-          <button
-            type="button"
-            className="spin-button"
-            onClick={handleSpin}
-            disabled={spinning}
-          >
-            {spinning ? "Spinning…" : "Spin"}
-          </button>
-          <div className="wheel-stage__result" aria-live="polite">
-            {result ? (
-              <>
-                Landed on{" "}
-                <span className={`result-chip ${numberColorMap.get(result.number)}`}>
-                  {result.number}
-                </span>
-              </>
-            ) : spinning ? (
-              "No more bets"
-            ) : (
-              "Place your bets"
-            )}
-          </div>
-        </div>
-      </div>
 
       <div className="table-shell">
         <div className="table-stack">
@@ -185,6 +228,7 @@ export default function RouletteTable({ setNotification }: RouletteTableProps) {
             High
           </button>
         </div>
+      </div>
       </div>
       </div>
     </section>

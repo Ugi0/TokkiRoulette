@@ -13,8 +13,15 @@
 
 .disclaimer {
     display: block;
-    max-width: 560px;
     margin: 2px auto 0;
+    white-space: nowrap;
     font-size: 0.66rem;
     font-style: italic;
+}
+
+/* Phones are too narrow for the longest quotes, so let them wrap there. */
+@media (max-width: 720px) {
+    .disclaimer {
+        white-space: normal;
+    }
 }

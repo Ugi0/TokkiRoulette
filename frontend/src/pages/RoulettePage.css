@@ -20,13 +20,11 @@
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-
-  text-shadow: 0 0 14px rgba(200, 32, 47, 0.3);
 }
 
 .roulette-title {
   width: fit-content;
-  margin: 12px 20px 24px;
+  margin: 12px 20px 44px;
   text-align: center;
   cursor: pointer;
 }

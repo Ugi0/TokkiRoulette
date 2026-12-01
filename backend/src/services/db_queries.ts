@@ -88,3 +88,31 @@ export async function getPredictionOutcomeId(prediction_id: string, option_texts
 
   return rows.length ? rows[0].option_id : null;
 }
+
+/**
+ * The running prediction (open or locked) with its option titles, or null if there is none.
+ * Twitch allows one prediction at a time, so only the newest one can be running; older ones left
+ * open or locked (e.g. by missed webhooks or testing) are ignored.
+ */
+export async function getCurrentPrediction(): Promise<{ id: string; title: string; status: "active" | "locked"; options: string[] } | null> {
+  const query = `
+    WITH newest AS (
+      SELECT id, title, prediction_status
+      FROM predictions
+      WHERE start_time > NOW() - INTERVAL '2 hours'
+      ORDER BY start_time DESC
+      LIMIT 1
+    )
+    SELECT n.id, n.title, n.prediction_status,
+           COALESCE(array_agg(o.title) FILTER (WHERE o.title IS NOT NULL), '{}') AS options
+    FROM newest n
+    LEFT JOIN options o ON o.prediction_id = n.id
+    WHERE n.prediction_status IN ('active', 'locked')
+    GROUP BY n.id, n.title, n.prediction_status
+  `;
+
+  const { rows } = await db.query(query);
+  return rows.length
+    ? { id: rows[0].id, title: rows[0].title, status: rows[0].prediction_status, options: rows[0].options }
+    : null;
+}

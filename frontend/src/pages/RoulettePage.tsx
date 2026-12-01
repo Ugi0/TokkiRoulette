@@ -12,6 +12,8 @@ export default function RoulettePage() {
   const [notification, _setNotification] = useState<string | null>(null);
   const [results, setResults] = useState<HookData | null>(null);
   const [socketEnabled, setSocketEnabled] = useState(false);
+  // Prediction whose results the character has shown and left; its reminder text is no longer needed.
+  const [finishedPredictionId, setFinishedPredictionId] = useState<string | null>(null);
 
 
   const [hideNotWord, setHideNotWord] = useState(false);
@@ -74,7 +76,7 @@ export default function RoulettePage() {
           </h1>
         </div>
 
-        <RouletteTable setNotification={setNotification} />
+        <RouletteTable setNotification={setNotification} finishedPredictionId={finishedPredictionId} />
       </main>
 
       <Notification
@@ -82,7 +84,7 @@ export default function RoulettePage() {
         onDismiss={() => setNotification(null)}
       />
 
-      {results != null && <AssistantUI data={results} setResults={() => { setResults(null); setSocketEnabled(false) }} />}
+      {results != null && <AssistantUI data={results} setResults={() => { setFinishedPredictionId(results.prediction_id); setResults(null); setSocketEnabled(false) }} />}
 
       <Footer />
     </div>

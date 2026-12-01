@@ -56,7 +56,7 @@ export function getMockViewer(): MockUser {
 }
 
 export const PREDICTION_TEMPLATES: Record<string, { title: string; outcomes: string[] }> = {
-  color: { title: "What color will the wheel land on?", outcomes: ["Red", "Black", "Green"] },
+  color: { title: "STOCK MARKET CLOSE", outcomes: ["Red", "Black", "Green"] },
   dozen: { title: "Which dozen will hit?", outcomes: ["1st 12", "2nd 12", "3rd 12"] },
   parity: { title: "Odd or even?", outcomes: ["Odd", "Even"] },
   half: { title: "Low (1-18) or high (19-36)?", outcomes: ["Low", "High"] },

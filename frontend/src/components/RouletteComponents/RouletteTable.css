@@ -1,40 +1,69 @@
+/* Shrinks to the felt table's width so the controls row lines up with the table's edges. */
 .roulette-table {
-    width: min(var(--content-width), calc(100% - 32px));
+    width: fit-content;
+    max-width: min(var(--content-width), calc(100% - 32px));
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 28px;
+    align-items: stretch;
+    gap: 16px;
     color: #ffffff;
 }
 
 /* ---------------------------------------------------------------------------
-   Wheel stage: framed window onto the wheel + spin controls
+   Spin controls
 --------------------------------------------------------------------------- */
-.wheel-stage {
-    width: min(640px, 100%);
-    padding: 14px 14px 16px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    background: linear-gradient(180deg, var(--surface-2), var(--surface));
-    box-shadow: var(--shadow);
-}
-
-.wheel-stage__footer {
+.roulette-controls {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 16px;
-    padding: 14px 6px 0;
+    gap: 12px 16px;
+    padding: 0 8px;
 }
 
-.wheel-stage__result {
+/* ---------------------------------------------------------------------------
+   Board: the wheel rests directly on top of the felt table
+--------------------------------------------------------------------------- */
+.roulette-board {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.roulette-controls__result {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     color: var(--text-muted);
     font-size: 0.9rem;
     font-weight: 500;
+}
+
+/* Reminder shown while the final "STOCK MARKET CLOSE" prediction is running. */
+.final-notice {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    background: var(--gold-soft);
+    color: var(--gold-strong);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.final-notice__label {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #1a1406;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 .result-chip {
@@ -68,14 +97,14 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     cursor: pointer;
-    box-shadow: 0 6px 18px -6px rgba(226, 181, 74, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
 }
 
 .spin-button:hover:not(:disabled) {
     transform: translateY(-1px);
     filter: brightness(1.05);
-    box-shadow: 0 10px 24px -6px rgba(226, 181, 74, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .spin-button:active:not(:disabled) {

@@ -1,4 +1,4 @@
-/* A window onto the top arc of a large wheel. Edges fade out so the arc reads as a strip. */
+/* A transparent window onto the top arc of a large wheel. Edges fade out so the arc reads as a strip. */
 .roulette-window {
   position: relative;
   width: 600px;
@@ -6,11 +6,6 @@
   height: 100px;
   margin: 0 auto;
   overflow: hidden;
-  border-radius: var(--radius);
-  background:
-    radial-gradient(ellipse at 50% 120%, rgba(226, 181, 74, 0.12), transparent 60%),
-    #0b0c0e;
-  box-shadow: inset 0 0 0 1px var(--border), inset 0 12px 24px rgba(0, 0, 0, 0.6);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
 }

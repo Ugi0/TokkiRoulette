@@ -65,10 +65,7 @@
 body {
   margin: 0;
   min-width: 320px;
-  background:
-    radial-gradient(1200px 520px at 50% -180px, rgba(15, 138, 67, 0.16), transparent 70%),
-    var(--bg);
-  background-attachment: fixed;
+  background: var(--bg);
 }
 
 #root {
