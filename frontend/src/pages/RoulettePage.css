@@ -52,7 +52,7 @@
 .fancy-i::after {
   content: "";
   position: absolute;
-  left: 50%;
+  left: 53%;
   transform: translateX(-50%);
 
   width: 0.35em;
