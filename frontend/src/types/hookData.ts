@@ -5,6 +5,8 @@ export type HookData = {
     options: {
         title: string;
     }[];
+    /** Broadcaster-written HTML shown under the results. */
+    results_message?: string | null;
 };
 
 export type UserData = {

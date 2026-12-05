@@ -103,3 +103,13 @@ CREATE TABLE IF NOT EXISTS user_sessions (
         FOREIGN KEY (user_id) REFERENCES participants (user_id)
         ON UPDATE CASCADE ON DELETE RESTRICT
 );
+
+-- Single-row table: HTML shown at the bottom of the results panel. Edit it at any time with
+-- UPDATE results_message SET html = '...'; the next results push picks up the new value.
+CREATE TABLE results_message (
+    id BOOLEAN PRIMARY KEY DEFAULT TRUE CHECK (id),
+    html TEXT NOT NULL DEFAULT '',
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+INSERT INTO results_message DEFAULT VALUES;

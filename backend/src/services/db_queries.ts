@@ -116,3 +116,10 @@ export async function getCurrentPrediction(): Promise<{ id: string; title: strin
     ? { id: rows[0].id, title: rows[0].title, status: rows[0].prediction_status, options: rows[0].options }
     : null;
 }
+
+/** HTML message shown at the bottom of the results panel, or null if none is set. */
+export async function getResultsMessage(): Promise<string | null> {
+  const { rows } = await db.query(`SELECT html FROM results_message LIMIT 1`);
+  const html: string | undefined = rows[0]?.html;
+  return html && html.trim() ? html : null;
+}
