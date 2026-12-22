@@ -29,6 +29,9 @@ export type AchievementDef = {
     evaluate: (user: UserData, ctx: AchievementContext) => AchievementResult;
 };
 
+/** Twitch user ids of the people who built this site: Ugi2 and Sakuta0529. */
+const DEVELOPER_USER_IDS = new Set([61785838, 647856907]);
+
 /** Predictions with fewer bettors than this don't count for "best in the prediction" style achievements. */
 const CROWD = 5;
 
@@ -134,6 +137,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
         }) },
     { id: "og", name: "Patient Zero", description: "Bet during the very first recorded stream.", flavor: "Was here when it all started. Is partly to blame.", icon: "📜", tier: "gold", secret: true,
         evaluate: u => firstWhere(u.bets, b => b.prediction.session === 0) },
+    { id: "developer", name: "Built the Wheel", description: "Made this website.", flavor: "Is fully to blame.", icon: "🛠️", tier: "legendary", secret: true,
+        evaluate: u => (DEVELOPER_USER_IDS.has(u.userId) ? { earned: true, at: u.bets[0] } : { earned: false }) },
     { id: "return", name: "Back From the Dead", description: "Come back to bet after 30 days away.", flavor: "Said they quit. Did not quit.", icon: "🧟", tier: "bronze",
         evaluate: u => firstWhere(u.bets, (b, i) =>
             i > 0 && b.prediction.startTime.getTime() - u.bets[i - 1].prediction.startTime.getTime() >= 30 * 86_400_000) },
