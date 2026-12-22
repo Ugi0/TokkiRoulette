@@ -221,3 +221,14 @@ test("players who only ever won or only ever lost get a style for it", () => {
     // The streak styles would only repeat the same thing.
     assert.ok(!ids(1).includes("heater") && !ids(2).includes("ice_cold"));
 });
+
+test("Patient Zero counts any bet in the first stream", () => {
+    const snap = computeSnapshot(data([
+        { bets: [{ user: 1, option: "1st 12", bet: 100, won: null }] },
+        { bets: [{ user: 2, option: "1st 12", bet: 100, won: null }] },
+        { hoursApart: 24, bets: [{ user: 3, option: "1st 12", bet: 100, won: null }] },
+    ]));
+    assert.equal(earned(snap.users.get(1), "og"), true);
+    assert.equal(earned(snap.users.get(2), "og"), true);
+    assert.equal(earned(snap.users.get(3), "og"), false);
+});

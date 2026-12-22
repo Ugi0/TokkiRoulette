@@ -132,8 +132,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
             const size = ctx.dataset.sessionSizes[bets[0].prediction.session];
             return size >= 3 && bets.length === size;
         }) },
-    { id: "og", name: "Patient Zero", description: "Bet on the very first recorded roulette.", flavor: "Was here when it all started. Is partly to blame.", icon: "📜", tier: "gold", secret: true,
-        evaluate: u => firstWhere(u.bets, b => b.prediction.order === 0) },
+    { id: "og", name: "Patient Zero", description: "Bet during the very first recorded stream.", flavor: "Was here when it all started. Is partly to blame.", icon: "📜", tier: "gold", secret: true,
+        evaluate: u => firstWhere(u.bets, b => b.prediction.session === 0) },
     { id: "return", name: "Back From the Dead", description: "Come back to bet after 30 days away.", flavor: "Said they quit. Did not quit.", icon: "🧟", tier: "bronze",
         evaluate: u => firstWhere(u.bets, (b, i) =>
             i > 0 && b.prediction.startTime.getTime() - u.bets[i - 1].prediction.startTime.getTime() >= 30 * 86_400_000) },
