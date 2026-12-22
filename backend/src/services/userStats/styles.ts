@@ -163,6 +163,12 @@ const STYLES: StyleDef[] = [
         } },
     { id: "newcomer", label: "Fresh Meat", icon: "🐣", tone: "neutral", pinned: true,
         evaluate: m => (m.n < 5 ? { score: 2, description: `Only ${m.n} bet${m.n === 1 ? "" : "s"} so far. Too early to tell what kind of gambler this is.` } : null) },
+    { id: "undefeated", label: "Undefeated", icon: "🏆", tone: "positive",
+        evaluate: m => (m.n >= 3 && m.wins === m.n
+            ? { score: clamp(m.n / 10), description: `Has won all ${m.n} of their bets. The wheel has never once said no.` } : null) },
+    { id: "winless", label: "Winless", icon: "🫠", tone: "negative",
+        evaluate: m => (m.n >= 3 && m.wins === 0
+            ? { score: clamp(m.n / 10), description: `0 wins in ${m.n} bets. The wheel has never once said yes.` } : null) },
     { id: "lucky", label: "Lucky Charm", icon: "🍀", tone: "positive",
         evaluate: (m, c) => (m.n >= 10 && m.winRate >= c.globalWinRate + 0.12
             ? { score: clamp((m.winRate - c.globalWinRate) / 0.25), description: `Wins ${pct(m.winRate)} of bets, well above the ${pct(c.globalWinRate)} average.` } : null) },
@@ -245,10 +251,10 @@ const STYLES: StyleDef[] = [
         evaluate: m => (m.streaks.longestWin >= 5 && m.streaks.longestLoss >= 5
             ? { score: 0.4, description: `Has had a ${m.streaks.longestWin} win streak and a ${m.streaks.longestLoss} loss streak. Feast or famine.` } : null) },
     { id: "heater", label: "On a Heater", icon: "🔥", tone: "positive",
-        evaluate: m => (m.streaks.current?.type === "win" && m.streaks.current.count >= 3
+        evaluate: m => (m.streaks.current?.type === "win" && m.streaks.current.count >= 3 && m.wins < m.n
             ? { score: clamp(m.streaks.current.count / 5), description: `Has won their last ${m.streaks.current.count} bets in a row.` } : null) },
     { id: "ice_cold", label: "Ice Cold", icon: "🥶", tone: "negative",
-        evaluate: m => (m.streaks.current?.type === "loss" && m.streaks.current.count >= 4
+        evaluate: m => (m.streaks.current?.type === "loss" && m.streaks.current.count >= 4 && m.wins > 0
             ? { score: clamp(m.streaks.current.count / 8), description: `Has lost their last ${m.streaks.current.count} bets in a row.` } : null) },
     { id: "improving", label: "Learning the Wheel", icon: "📈", tone: "positive",
         evaluate: m => (m.trend >= 0.15

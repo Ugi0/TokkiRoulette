@@ -207,3 +207,17 @@ test("styles are ranked rarest first, with pinned styles on top", () => {
     assert.deepEqual(ranked.map(s => s.id), ["newcomer", "rare", "also_mid", "mid", "common"]);
     assert.deepEqual(rankStyles([], holders).map(s => s.id), ["enigma"]);
 });
+
+test("players who only ever won or only ever lost get a style for it", () => {
+    const roulettes = [];
+    for (let i = 0; i < 3; i++) {
+        roulettes.push({ bets: [{ user: 1, option: "1st 12", bet: 100, won: 200 }, { user: 2, option: "2nd 12", bet: 100, won: null }] });
+    }
+    const snap = computeSnapshot(data(roulettes));
+    const ids = (user: number) => snap.users.get(user)!.styles.map(s => s.id);
+    assert.ok(ids(1).includes("undefeated"));
+    assert.ok(ids(2).includes("winless"));
+    assert.ok(!ids(1).includes("winless") && !ids(2).includes("undefeated"));
+    // The streak styles would only repeat the same thing.
+    assert.ok(!ids(1).includes("heater") && !ids(2).includes("ice_cold"));
+});
