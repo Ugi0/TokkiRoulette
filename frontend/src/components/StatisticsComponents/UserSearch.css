@@ -1,0 +1,133 @@
+.user-search {
+    position: relative;
+    width: min(280px, 100%);
+}
+
+.user-search__icon {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    color: var(--text-subtle);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.user-search__input {
+    width: 100%;
+    padding: 8px 14px 8px 36px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.88rem;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.user-search__input::placeholder {
+    color: var(--text-subtle);
+}
+
+.user-search__input:focus {
+    outline: none;
+    border-color: rgba(226, 181, 74, 0.55);
+    box-shadow: 0 0 0 3px var(--gold-soft);
+}
+
+.user-search__dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    left: 0;
+    z-index: 60; /* above the predictions drawer, below dialogs */
+    min-width: 240px;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+    text-align: left;
+    animation: pd-fade 120ms ease-out;
+}
+
+.user-search__status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.user-search__status--error {
+    color: var(--negative);
+}
+
+.user-search__spinner {
+    width: 16px;
+    height: 16px;
+    border-width: 2px;
+}
+
+.user-search__list {
+    max-height: min(360px, 60svh);
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.user-search__list:empty {
+    display: none;
+}
+
+.user-search__option {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.user-search__option + .user-search__option {
+    box-shadow: inset 0 1px 0 var(--border);
+}
+
+.user-search__option--active {
+    background: var(--surface-2);
+}
+
+.user-search__option--active .user-search__name {
+    color: var(--gold-strong);
+}
+
+.user-search__avatar {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--surface-3);
+}
+
+.user-search__name {
+    overflow: hidden;
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.user-search__count {
+    color: var(--text-muted);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .user-search {
+        width: 100%;
+    }
+}

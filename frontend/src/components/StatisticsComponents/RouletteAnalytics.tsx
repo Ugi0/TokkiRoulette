@@ -9,7 +9,7 @@ import WinRatioLeaderboard from "./WinRatioLeaderboard.tsx";
 import PredictionsList from "./PredictionsList.tsx";
 import { useState } from "react";
 
-export default function RouletteAnalytics({ analytics, setSelectedPrediction }: { analytics: Analytics; setSelectedPrediction: (prediction: PredictionEntry | null) => void }) {
+export default function RouletteAnalytics({ analytics, onSelectPrediction }: { analytics: Analytics; onSelectPrediction: (prediction: PredictionEntry) => void }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
@@ -28,7 +28,7 @@ export default function RouletteAnalytics({ analytics, setSelectedPrediction }: 
           </button>
 
           <div className="sidebar-content">
-            <PredictionsList predictions={analytics.predictions} onSelect={setSelectedPrediction} />
+            <PredictionsList predictions={analytics.predictions} onSelect={onSelectPrediction} />
           </div>
         </div>
       )}

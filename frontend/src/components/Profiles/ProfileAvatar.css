@@ -1,4 +1,4 @@
-.avatar-refresh {
+.avatar-button {
     position: relative;
     display: inline-grid;
     place-items: center;
@@ -9,7 +9,16 @@
     cursor: pointer;
 }
 
-.avatar-refresh__icon {
+.avatar-button > img {
+    transition: box-shadow 150ms ease;
+}
+
+.avatar-button:hover > img,
+.avatar-button:focus-visible > img {
+    box-shadow: 0 0 0 2px var(--gold);
+}
+
+.avatar-button__icon {
     position: absolute;
     inset: 0;
     display: grid;
@@ -17,23 +26,23 @@
     border-radius: 50%;
     background: rgba(10, 11, 13, 0.62);
     color: var(--gold-strong);
-    font-size: 1.05rem;
-    font-weight: 700;
     opacity: 0;
     transition: opacity 150ms ease;
 }
 
-.avatar-refresh:hover .avatar-refresh__icon,
-.avatar-refresh:focus-visible .avatar-refresh__icon {
+.avatar-button__icon svg {
+    width: 45%;
+    max-width: 16px;
+    height: auto;
+}
+
+.avatar-button:hover .avatar-button__icon,
+.avatar-button:focus-visible .avatar-button__icon {
     opacity: 1;
 }
 
 /* While refreshing: spinning gold ring around the picture */
-.avatar-refresh--pending {
-    cursor: progress;
-}
-
-.avatar-refresh--pending::after {
+.avatar-button--pending::after {
     content: "";
     position: absolute;
     inset: -3px;
@@ -42,8 +51,24 @@
     border-right-color: var(--gold);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
+    pointer-events: none;
 }
 
-.avatar-refresh--pending .avatar-refresh__icon {
-    opacity: 0;
+.name-button {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.name-button:hover {
+    color: var(--gold-strong);
+    text-decoration: underline;
+    text-decoration-color: rgba(226, 181, 74, 0.5);
+    text-underline-offset: 3px;
 }

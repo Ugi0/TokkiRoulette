@@ -6,6 +6,7 @@ import { Analytics, Interval, WinRatioEntry, type UserEntry} from "../types/stat
 import { fetchUserProfiles, refreshUserProfile } from "../services/profiles.js";
 import { sessionExists } from "../services/db_queries.js";
 import { parseCookies } from "../utils/sessionCookie.js";
+import { getSnapshot, searchSnapshot } from "../services/userStats/index.js";
 
 // Per-user cooldown for manual profile refreshes, so the button can't be used to spam Twitch.
 const REFRESH_COOLDOWN_MS = 30_000;
@@ -15,6 +16,31 @@ export default async function statsRoutes(req: IncomingMessage, res: ServerRespo
     const refreshMatch = url.pathname.match(/^\/analytics\/profile\/(\d+)\/refresh$/);
     if (refreshMatch) {
         return refreshProfileRoute(req, res, refreshMatch[1]);
+    }
+
+    if (url.pathname === "/analytics/users/search") {
+        const query = (url.searchParams.get("q") ?? "").slice(0, 50);
+        const results = searchSnapshot(await getSnapshot(), query);
+        const profiles = await fetchUserProfiles(results.map(r => ({ user_id: String(r.user_id), user_name: r.user_name })));
+        return sendJson(res, 200, results.map((r, i) => ({
+            ...r,
+            user_name: profiles[i]?.user_name ?? r.user_name,
+            profile_image_url: profiles[i]?.profile_image_url ?? r.profile_image_url,
+        })));
+    }
+
+    const userMatch = url.pathname.match(/^\/analytics\/users\/(\d+)$/);
+    if (userMatch) {
+        const stats = (await getSnapshot()).users.get(Number(userMatch[1]));
+        if (!stats) {
+            return sendJson(res, 404, { error: "This user hasn't bet on any roulettes yet" });
+        }
+        const [profile] = await fetchUserProfiles([{ user_id: String(stats.user_id), user_name: stats.user_name }]);
+        return sendJson(res, 200, {
+            ...stats,
+            user_name: profile?.user_name ?? stats.user_name,
+            profile_image_url: profile?.profile_image_url ?? stats.profile_image_url,
+        });
     }
 
     if (url.pathname.startsWith("/analytics/data")) {

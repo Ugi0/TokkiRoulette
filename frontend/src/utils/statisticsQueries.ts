@@ -1,4 +1,4 @@
-import type { Analytics, PredictionDetails, StatsInterval } from "../types/analytics";
+import type { Analytics, PredictionDetails, StatsInterval, UserProfileStats, UserSearchResult } from "../types/analytics";
 
 const endpoint = "/api/analytics/data";
 
@@ -61,5 +61,43 @@ export async function loadPredictionDetails(predictionId: string): Promise<Predi
     } catch (err) {
         console.error(err instanceof Error ? err.message : "Unknown error");
         return null;
+    }
+}
+
+export async function searchUsers(query: string, signal?: AbortSignal): Promise<UserSearchResult[]> {
+    const response = await fetch(`/api/analytics/users/search?q=${encodeURIComponent(query)}`, { signal });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data?.error ?? "Failed to search users;");
+    }
+
+    return (data ?? []) as UserSearchResult[];
+}
+
+export type UserStatsResult =
+    | { status: "ready"; stats: UserProfileStats }
+    | { status: "not-found" }
+    | { status: "error"; message: string };
+
+export async function loadUserStats(userId: string | number, signal?: AbortSignal): Promise<UserStatsResult> {
+    try {
+        const response = await fetch(`/api/analytics/users/${encodeURIComponent(String(userId))}`, { signal });
+
+        if (response.status === 404) {
+            return { status: "not-found" };
+        }
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data?.error ?? "Failed to load user stats;");
+        }
+
+        return { status: "ready", stats: data as UserProfileStats };
+    } catch (err) {
+        if (signal?.aborted) throw err;
+        return { status: "error", message: err instanceof Error ? err.message : "Unknown error" };
     }
 }

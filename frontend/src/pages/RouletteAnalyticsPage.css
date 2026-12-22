@@ -27,3 +27,18 @@
     color: var(--text-muted);
     font-size: 0.95rem;
 }
+
+.analytics-toolbar__controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    max-width: 100%;
+}
+
+@media (max-width: 600px) {
+    .analytics-toolbar__controls {
+        align-items: stretch;
+        width: 100%;
+    }
+}
