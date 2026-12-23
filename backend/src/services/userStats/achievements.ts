@@ -246,7 +246,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
         evaluate: u => countOf(u.bets, 5, b => b.won && b.prediction.isFinal) },
     { id: "closing_regular", name: "Closing Time Regular", description: "Bet on 20 STOCK MARKET CLOSE predictions.", flavor: "Shows up every time. Learns nothing every time.", icon: "🕰️", tier: "silver",
         evaluate: u => countOf(u.bets, 20, b => b.prediction.isFinal) },
-    { id: "by_the_book", name: "By the Book", description: "Bet at least the 1,000 point minimum on every STOCK MARKET CLOSE you've played.", flavor: "Read the rules. Followed the rules. Won't shut up about the rules.", icon: "📏", tier: "silver",
+    { id: "by_the_book", name: "By the Book", description: "Bet at least the 1,000 point minimum on every STOCK MARKET CLOSE you've played.", flavor: "Read the rules. Followed the rules. Won't shut up about the rules.", icon: "📏", tier: "gold",
         evaluate: u => {
             const finals = u.bets.filter(b => b.prediction.isFinal);
             return finals.length > 0 && finals.every(b => b.bet >= 1000) ? { earned: true, at: finals[0] } : { earned: false };
