@@ -66,12 +66,7 @@ export async function getIntervals(): Promise<Interval[]> {
 }
 
 
-/**
- * Supported inputs for interval are {1m,3m,6m,1y,all,recent} and supported types for type are {win,loss}
- * @param interval 
- * @param type 
- * @returns 
- */
+/** Supported inputs for interval are {1m,3m,6m,1y,all,recent} and supported types for type are {win,loss} */
 export async function getSingles(interval: Interval, type: "win" | "loss" ): Promise<UserEntry[]> {
     const orderDir = type === "win" ? 'DESC' : 'ASC';
 
@@ -104,13 +99,7 @@ export async function getSingles(interval: Interval, type: "win" | "loss" ): Pro
     return rows;
 }
 
-/**
- *  Supported inputs for interval are {1m,3m,6m,1y,all,recent} and supported types for type are {win,loss}
- * @param count 
- * @param interval 
- * @param type 
- * @returns 
- */
+/** Supported inputs for interval are {1m,3m,6m,1y,all,recent} and supported types for type are {win,loss} */
 export async function getLeaderboard(count: number, interval: Interval, type: "win" | "loss" ): Promise<UserEntry[]> {
     const orderDir = type === "win" ? 'DESC' : 'ASC';
 

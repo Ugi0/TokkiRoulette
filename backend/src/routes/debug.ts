@@ -30,7 +30,6 @@ export default async function debugRoutes(
     }
 
     if (req.method === "GET" && url.pathname === "/debug/twitch/token") {
-      // Clears the session cookie
       setSessionCookie(res, "", 0);
 
       res.writeHead(200, { "Content-Type": "application/json" });

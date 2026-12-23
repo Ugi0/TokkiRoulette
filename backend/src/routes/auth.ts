@@ -5,7 +5,6 @@ import crypto from "node:crypto";
 import sendJson from "../utils/sendJson.js";
 import type { TwitchUser, TwitchTokenResponse } from "../types/twitch.js";
 import { HelixUsersResponse } from "../types/helix.js";
-import { registerTwitchHooks } from "../services/helix.js";
 import { saveUserSession } from "../services/db_updates.js";
 import { TWITCH_MOCK } from "../services/devMode.js";
 import { parseCookies, setSessionCookie } from "../utils/sessionCookie.js";
@@ -79,13 +78,6 @@ export default async function authRoutes(
     if (!userData) {
       return sendJson(res, 500, { error: "Failed to fetch user profile" });
     }
-
-    // Already registered hooks. Hooks can be registered multiple times so this it only done once for the main user.
-    /*if (userData.id === process.env.TOKKI_USER_ID) {
-      await registerTwitchHooks(userData.login, userData.id, tokenData.access_token).catch((err) => {
-        console.error("Failed to register Twitch webhook:", err);
-      });
-    }*/
 
     const sessionId = crypto.randomUUID();
     console.log("User authenticated:", userData.login, "Session ID:", sessionId);
